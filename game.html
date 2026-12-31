@@ -481,7 +481,7 @@ function direct(){
 $('aconn').onclick=()=>{on=!on;$('aconn').textContent=on?'Desconectar':'Conectar';if(on)direct();else{clearTimeout(again);const s=es;es=null;s&&s.close();net='';an('Desconectado.')}};
 $('enter').onclick=()=>live(true);
 if(app&&A.version){const V=()=>'Versión del juego: '+A.version();$('ver').textContent=V()+'. Buscando novedades…';
- window._nueva=n=>{const room=document.documentElement.classList.contains('live');if(n>0){if(!room&&!on&&!voiceOn)location.reload();else $('ver').textContent='Hay una versión nueva del juego. Cierra y vuelve a abrir la aplicación para verla.'}else $('ver').textContent=V()+(n==0?'. Está al día.':'. No se pudo revisar si hay novedades.')};
+ window._nueva=n=>{const room=document.documentElement.classList.contains('live');if(n>0){if(!room&&!on&&!voiceOn)location.reload();else $('ver').textContent='Hay una versión nueva del juego. Cierra y vuelve a abrir la aplicación para verla.'}else $('ver').textContent=V()+(n==0?'. Está al día: se actualiza solo desde internet.':'. No se pudo revisar si hay novedades.')};
  setTimeout(()=>{if(/Buscando/.test($('ver').textContent))$('ver').textContent=V()+'.'},30000)}window._back=()=>{if(document.documentElement.classList.contains('live'))live(false);else A.exit()};
 $('conn').onclick=()=>{if(!local){cn('Aquí no se puede: abre el archivo descargado en tu computador y pulsa este mismo botón allí.');return}want=!want;$('conn').textContent=want?'Desconectar':'Conectar con TikFinity';if(want)connect();else{ws&&ws.close();cn('Desconectado.')}};
 const live=v=>document.documentElement.classList.toggle('live',v);
